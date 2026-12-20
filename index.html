@@ -1,0 +1,355 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { CalendarDays, GraduationCap, HeartHandshake, MapPin, Phone, ShieldCheck, Users, Waves as WavesIcon } from "lucide-react";
+
+import logo from "@/assets/aquamarine-logo.png.asset.json";
+import poolMain from "@/assets/pool-main.png.asset.json";
+import poolSwimmers from "@/assets/pool-swimmers.png.asset.json";
+import poolWide from "@/assets/pool-wide.png.asset.json";
+import { Bubbles, Drip, Reveal, ScrollDrop, Waves } from "@/components/site/effects";
+import { Button } from "@/components/ui/button";
+import { SITE } from "@/lib/site";
+
+const TITLE = "Aquamarine Swimming Pool | Farook College, Kozhikode";
+const DESCRIPTION =
+  "Indoor swimming pool near Farook College, Kozhikode. Family bookings, coaching for all ages, lady trainers, and monthly and annual memberships.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+const HIGHLIGHTS = [
+  {
+    icon: WavesIcon,
+    title: "Recreational Swimming",
+    text: "Come simply to enjoy the water. Swim at your own pace, unwind after a long day and leave feeling refreshed.",
+  },
+  {
+    icon: Users,
+    title: "Family Bookings",
+    text: "Reserve the pool for your family and enjoy unhurried time in the water together, in a setting that feels private and relaxed.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Training for All Ages",
+    text: "From a child's first splash to adults finding their stroke, our coaching meets every swimmer exactly where they are.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Lady Trainers",
+    text: "Experienced lady trainers are available, so women and girls can learn with complete comfort and confidence.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Monthly & Annual Memberships",
+    text: "Choose a monthly plan to get started, or an annual membership to make swimming a lasting part of your routine.",
+  },
+];
+
+const NAV = [
+  { href: "#highlights", label: "Highlights" },
+  { href: "#about", label: "The Pool" },
+  { href: "#gallery", label: "Gallery" },
+  { href: "#visit", label: "Visit" },
+];
+
+function Index() {
+  return (
+    <div className="relative overflow-x-clip bg-background text-foreground">
+      <ScrollDrop />
+
+      <header className="absolute inset-x-0 top-0 z-30">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5">
+          <a href="#top" className="flex min-w-0 items-center gap-3">
+            <img src={logo.url} alt="Aquamarine logo" width={64} height={64} className="size-14 shrink-0 sm:size-16 rounded-full bg-card object-cover ring-2 ring-aqua/60" />
+            <span className="min-w-0 leading-tight text-deep-foreground">
+              <span className="block truncate font-display text-3xl font-semibold tracking-wide sm:text-4xl">{SITE.name}</span>
+              <span className="block text-[0.7rem] uppercase tracking-[0.3em] text-aqua sm:text-xs">{SITE.tagline}</span>
+            </span>
+          </a>
+          <nav className="hidden items-center gap-8 text-sm text-deep-foreground/85 md:flex" aria-label="Main">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href} className="transition-colors hover:text-aqua">
+                {n.label}
+              </a>
+            ))}
+          </nav>
+          <Button asChild className="shrink-0 rounded-full bg-aqua px-5 text-deep hover:bg-foam">
+            <a href={SITE.phoneHref} aria-label="Call Aquamarine">
+              <Phone className="size-4" />
+              <span className="hidden sm:inline">Call us</span>
+            </a>
+          </Button>
+        </div>
+      </header>
+
+      <main id="top">
+        {/* Hero */}
+        <section className="bg-gradient-deep relative isolate overflow-hidden text-deep-foreground">
+          <Bubbles />
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-36 pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:pb-44 lg:pt-44">
+            <div>
+              <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-aqua/40 px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-aqua">
+                <WavesIcon className="size-3.5" /> Farook College, Kozhikode
+              </p>
+              <h1 className="text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
+                Dive into <span className="text-gradient-water italic">calm,</span>
+                <br />
+                clear blue water.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg font-light leading-relaxed text-deep-foreground/80">
+                Aquamarine is an indoor swimming pool where families unwind, beginners find their confidence and
+                swimmers of every age learn with care.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Button asChild size="lg" className="h-12 rounded-full bg-aqua px-7 text-base text-deep shadow-water hover:bg-foam">
+                  <a href={SITE.phoneHref}>
+                    <Phone className="size-4" /> {SITE.phoneDisplay}
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-deep-foreground/40 bg-transparent px-7 text-base text-deep-foreground hover:bg-deep-foreground/10 hover:text-deep-foreground">
+                  <a href="#visit">
+                    <MapPin className="size-4" /> Find us
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+              <div className="float-slow relative overflow-hidden rounded-t-full rounded-b-[2rem] border border-aqua/40 shadow-water">
+                <img
+                  src={poolMain.url}
+                  alt="The Aquamarine indoor swimming pool with clear blue water"
+                  width={720}
+                  height={960}
+                  fetchPriority="high"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+              </div>
+              <img
+                src={logo.url}
+                alt=""
+                width={112}
+                height={112}
+                className="absolute -bottom-6 -left-4 size-24 rounded-full bg-card object-cover shadow-water ring-4 ring-deep-foreground/90 sm:size-28"
+              />
+            </div>
+          </div>
+          <Waves fill="var(--background)" className="absolute inset-x-0 bottom-0" />
+        </section>
+
+        <Drip />
+
+        {/* Highlights */}
+        <section id="highlights" className="mx-auto max-w-6xl scroll-mt-10 px-6 pb-24 pt-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs uppercase tracking-[0.3em] text-primary">Why Aquamarine</p>
+            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Everything you need to love the water</h2>
+          </div>
+          <div className="mt-14 flex flex-wrap justify-center gap-6">
+            {HIGHLIGHTS.map((h) => (
+              <div key={h.title} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+                <article className="group h-full rounded-3xl border border-border bg-card p-7 shadow-soft transition-transform duration-500 hover:-translate-y-2">
+                  <div className="bg-gradient-water mb-6 inline-flex size-14 items-center justify-center rounded-2xl text-primary-foreground transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+                    <h.icon className="size-6" />
+                  </div>
+                  <h3 className="text-2xl font-semibold">{h.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{h.text}</p>
+                </article>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="scroll-mt-10 bg-secondary/60">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 lg:grid-cols-2">
+            <Reveal>
+              <div className="relative">
+                <div className="bg-gradient-water absolute -left-4 -top-4 h-full w-full rounded-[2rem] opacity-25" />
+                <img
+                  src={poolSwimmers.url}
+                  alt="Swimmers training in the lanes at Aquamarine"
+                  width={720}
+                  height={405}
+                  loading="lazy"
+                  className="relative aspect-[16/10] w-full rounded-[2rem] object-cover shadow-water"
+                />
+              </div>
+            </Reveal>
+            <Reveal delay={120}>
+              <p className="text-xs uppercase tracking-[0.3em] text-primary">The Pool</p>
+              <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">A sheltered, sparkling place to swim</h2>
+              <p className="mt-6 leading-relaxed text-muted-foreground">
+                Set inside the Achuthakalyani Building, Aquamarine is a covered pool with clearly marked lanes and
+                bright, inviting water, so you can swim in comfort whatever the weather outside.
+              </p>
+              <ul className="mt-8 space-y-4">
+                {[
+                  "Recreational swimming at your own relaxed pace",
+                  "A covered, indoor pool with clearly marked swimming lanes",
+                  "Patient, attentive coaching for children, adults and seniors",
+                  "Lady trainers available for women and girls",
+                  "Flexible plans: family bookings, monthly and annual memberships",
+                ].map((t) => (
+                  <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+                    <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Gallery */}
+        <section id="gallery" className="mx-auto max-w-6xl scroll-mt-10 px-6 py-24">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs uppercase tracking-[0.3em] text-primary">Gallery</p>
+            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">A glimpse of the blue</h2>
+          </Reveal>
+          <div className="mt-14 grid gap-6 md:grid-cols-[1.25fr_1fr]">
+            <Reveal>
+              <figure className="group h-full overflow-hidden rounded-[2rem] shadow-soft">
+                <img
+                  src={poolSwimmers.url}
+                  alt="Swimmers practising in the pool"
+                  width={720}
+                  height={405}
+                  loading="lazy"
+                  className="h-full min-h-72 w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+                />
+              </figure>
+            </Reveal>
+            <div className="grid gap-6">
+              <Reveal delay={120}>
+                <figure className="group overflow-hidden rounded-[2rem] shadow-soft">
+                  <img
+                    src={poolMain.url}
+                    alt="Calm water and floats in the pool"
+                    width={720}
+                    height={960}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover object-center transition-transform duration-[1200ms] group-hover:scale-105"
+                  />
+                </figure>
+              </Reveal>
+              <Reveal delay={220}>
+                <figure className="group overflow-hidden rounded-[2rem] shadow-soft">
+                  <img
+                    src={poolWide.url}
+                    alt="Wide view of the pool with its marine mural"
+                    width={350}
+                    height={250}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+                  />
+                </figure>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <Drip />
+
+        {/* Visit */}
+        <section id="visit" className="bg-gradient-deep relative scroll-mt-10 overflow-hidden text-deep-foreground">
+          <Bubbles />
+          <div className="relative mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-[0.9fr_1.1fr]">
+            <Reveal>
+              <p className="text-xs uppercase tracking-[0.3em] text-aqua">Visit us</p>
+              <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Come for a swim</h2>
+              <p className="mt-5 max-w-md font-light leading-relaxed text-deep-foreground/80">
+                Call us to book a family slot, ask about coaching or choose a membership. We would be delighted to
+                welcome you.
+              </p>
+
+              <div className="mt-10 space-y-7">
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-aqua/15 text-aqua">
+                    <MapPin className="size-5" />
+                  </span>
+                  <address className="not-italic leading-relaxed">
+                    <span className="block font-display text-2xl font-semibold">Address</span>
+                    {SITE.addressLines.map((l) => (
+                      <span key={l} className="block text-deep-foreground/85">
+                        {l}
+                      </span>
+                    ))}
+                  </address>
+                </div>
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-aqua/15 text-aqua">
+                    <Phone className="size-5" />
+                  </span>
+                  <div>
+                    <span className="block font-display text-2xl font-semibold">Phone</span>
+                    <a href={SITE.phoneHref} className="text-lg text-deep-foreground/85 underline-offset-4 hover:text-aqua hover:underline">
+                      {SITE.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Button asChild size="lg" className="h-12 rounded-full bg-aqua px-7 text-base text-deep hover:bg-foam">
+                  <a href={SITE.phoneHref}>
+                    <Phone className="size-4" /> Call now
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-deep-foreground/40 bg-transparent px-7 text-base text-deep-foreground hover:bg-deep-foreground/10 hover:text-deep-foreground">
+                  <a href={SITE.mapsLink} target="_blank" rel="noreferrer">
+                    <MapPin className="size-4" /> Open in Google Maps
+                  </a>
+                </Button>
+              </div>
+            </Reveal>
+
+            <Reveal delay={150}>
+              <div className="group relative h-full min-h-[380px] overflow-hidden rounded-[2rem] border border-aqua/30 shadow-water">
+                <iframe
+                  title="Aquamarine Swimming Pool on Google Maps"
+                  src={SITE.mapsEmbed}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-full min-h-[380px] w-full border-0"
+                  tabIndex={-1}
+                />
+                <a
+                  href={SITE.mapsLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open Aquamarine Swimming Pool in Google Maps"
+                  className="absolute inset-0 flex items-start justify-end p-4"
+                >
+                  <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-medium text-primary shadow-soft transition-transform duration-300 group-hover:scale-105">
+                    <MapPin className="size-4" /> Tap to open in Google Maps
+                  </span>
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          <footer className="relative border-t border-deep-foreground/15">
+            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-deep-foreground/70 sm:flex-row">
+              <div className="flex items-center gap-3">
+                <img src={logo.url} alt="" width={36} height={36} loading="lazy" className="size-9 rounded-full bg-card object-cover" />
+                <span className="font-display text-xl text-deep-foreground">Aquamarine Swimming Pool</span>
+              </div>
+              <p>© {new Date().getFullYear()} Aquamarine, Achuthakalyani. All rights reserved.</p>
+            </div>
+          </footer>
+        </section>
+      </main>
+    </div>
+  );
+}
